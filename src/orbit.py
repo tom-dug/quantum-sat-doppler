@@ -1,7 +1,6 @@
-import math
 import numpy as np
 import matplotlib.pyplot as plt
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 # --- INITIALISATION D'OREKIT ---
 import orekit
@@ -12,12 +11,6 @@ from orekit.pyhelpers import download_orekit_data_curdir, setup_orekit_curdir, d
 # setup_orekit_curdir()
 
 
-from org.orekit.frames import FactoryManagedFrame, FramesFactory
-from org.orekit.time import AbsoluteDate
-from org.hipparchus.geometry.euclidean.threed import Vector3D
-from org.orekit.propagation.events import ElevationDetector
-from org.orekit.propagation.events.handlers import PythonEventHandler
-# from org.orekit.propagation.analytical.tle import TLE, TLEPropagator
 from org.orekit.utils import Constants
 
 

@@ -15,18 +15,15 @@ v00     Changes made:
 v01     Changes made:
     - added keplerian propagation
 """
-import pandas as pd
 import orekit
 
-from orekit.pyhelpers import download_orekit_data_curdir, setup_orekit_curdir, datetime_to_absolutedate
+from orekit.pyhelpers import download_orekit_data_curdir, setup_orekit_curdir
 
 import os
 
 import numpy as np
 
 from math import radians
-
-from datetime import datetime, timedelta
 
 # setup orekit
 vm = orekit.initVM()

@@ -1,4 +1,3 @@
-import numpy as np
 import math
 from org.orekit.propagation.events import ElevationDetector
 from org.orekit.propagation.events.handlers import PythonEventHandler
