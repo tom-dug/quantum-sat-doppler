@@ -33,8 +33,34 @@ class VisibilityHandler(PythonEventHandler):
   
   def finish(self, spacecraftState, eventDetector):
     pass
+  
+    
+
+class SatellitePasses():
+  def __init__(self, satellite, ground_station):
+    self.satellite = satellite
+    self.ground_station = ground_station
+  
+  def sat_pass(self, date_debut_sim, date_fin_sim, min_elevation_angle):
+    """
+    Provides a list of the satellite's passes over the ground station over a one-year period
+    """
+    handler = VisibilityHandler()
+    min_elevation = math.radians(min_elevation_angle)
+
+    visibility_detector = ElevationDetector(self.ground_station.frame).withConstantElevation(min_elevation).withHandler(handler)
+    self.satellite.propagator.addEventDetector(visibility_detector)
+
+    self.satellite.propagator.propagate(datetime_to_absolutedate(date_debut_sim), datetime_to_absolutedate(date_fin_sim))
+    sat_pass = handler.passages
+    self.satellite.propagator.clearEventsDetectors()
+    
+    return sat_pass
 
 
+
+
+# Kept for backward compatibility
 def sat_pass(satellite, ground_station, date_debut_sim, date_fin_sim, min_elevation_angle):
   """
   Provides a list of the satellite's passes over the ground station over a one-year period

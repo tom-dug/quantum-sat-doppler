@@ -61,29 +61,28 @@ else:
 
 
 # Simulation results
-time, sat_altitude, ps_plot, non_rel_doppler_freq, rel_doppler_freq, visibility, sat_elevation = orbit.start_simulation(satellite, ground_station, passage, inertial_frame, transmission_frequency, spectral_width)
-
+time, sat_altitude, ps_plot, non_rel_doppler_freq, rel_doppler_freq, visibility, sat_elevation = orbit.Simulation(satellite, ground_station).start_simulation(passage, inertial_frame, transmission_frequency, spectral_width)
 
 if PLOT_ALTITUDE:
-    orbit.plot_altitude(sat_altitude, time)
+    orbit.DisplayPlot.plot_altitude(sat_altitude, time)
 
 if PLOT_RELATIVE_SPEED:
-    orbit.plot_relative_speed(ps_plot, time)
+    orbit.DisplayPlot.plot_relative_speed(ps_plot, time)
 
 if PLOT_ELEVATION:
-    orbit.plot_elevation(sat_elevation, time)
+    orbit.DisplayPlot.plot_elevation(sat_elevation, time)
 
 if PLOT_NON_RELATIVIST_DOPPLER:
-    orbit.plot_nrel_doppler(non_rel_doppler_freq, time)
+    orbit.DisplayPlot.plot_nrel_doppler(non_rel_doppler_freq, time)
 
 if PLOT_RELATIVIST_DOPPLER:
-    orbit.plot_rel_doppler(rel_doppler_freq, time)
+    orbit.DisplayPlot.plot_rel_doppler(rel_doppler_freq, time)
 
 if PLOT_DOPPLER_DIFFERENCE:
-    orbit.plot_doppler_difference(rel_doppler_freq, non_rel_doppler_freq, time)
+    orbit.DisplayPlot.plot_doppler_difference(rel_doppler_freq, non_rel_doppler_freq, time)
 
 if PLOT_ORBITE_3D:
-    orbit.plot_3D_orbit(satellite, inertial_frame, ground_station, START_TIME, duration_minutes=100)
+    orbit.DisplayPlot.plot_3D_orbit(satellite, inertial_frame, ground_station, START_TIME, duration_minutes=100)
 
 if PLOT_VISIBILITY:
-    orbit.plot_visibility(visibility, time)
+    orbit.DisplayPlot.plot_visibility(visibility, time)

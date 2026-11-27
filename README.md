@@ -14,7 +14,7 @@ An orbital and quantum simulator for evaluating the impact of the relativistic D
 
 ## Project Organization
 
-#### `plan.md`
+#### `rendu/plan.md`
 - Overall plan and project development milestones (Phases 1 through 5).
 
 #### `avancement.md`
@@ -24,13 +24,13 @@ An orbital and quantum simulator for evaluating the impact of the relativistic D
 - Main entry point. Handles user parameters, runs calculations, and displays results.
 
 #### `src/orbit.py`
-- Simulation module containing the orbital propagation loop and graphing functions (Matplotlib).
+- Simulation module containing the `Simulation` class (orbital propagation loop) and the `DisplayPlot` class (Matplotlib graphing functions).
 
 #### `src/physics.py`
-- Module containing the pure physical equations (calculation of relative radial velocities, Doppler effect formulas).
+- Module containing the `PhysicsCalculations` class for pure physical equations (relative radial velocities, relativistic/non-relativistic Doppler effect, and Hong-Ou-Mandel visibility).
 
 #### `src/model.py`
 - File defining physical objects (`Satellite`, `GroundStation`) that serve as the bridge to the Orekit space engine (Earth, inertial reference frames).
 
 #### `src/detection.py`
-- Orekit module that handles event detection to analytically determine the exact visibility windows of the satellite as it passes over the ground station.
+- Orekit module containing `SatellitePasses` and `VisibilityHandler` to analytically determine the exact visibility windows of the satellite as it passes over the ground station.
